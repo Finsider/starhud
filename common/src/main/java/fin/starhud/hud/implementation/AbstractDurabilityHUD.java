@@ -215,7 +215,7 @@ public abstract class AbstractDurabilityHUD extends AbstractHUD {
 
     // get the durability "steps" or progress.
     public static int getItemBarStep(int stackDamage, int stackMaxDamage, int maxStep) {
-        return Mth.clamp(Math.round(maxStep - (float) stackDamage * maxStep / (float) stackMaxDamage), 0, maxStep);
+        return Math.clamp(Math.round(maxStep - (float) stackDamage * maxStep / (float) stackMaxDamage), 0, maxStep);
     }
 
     public boolean renderDurabilityHUD(GuiGraphicsExtractor context, Identifier iconTexture, int x, int y, float u, float v, int textureWidth, int textureHeight, int iconWidth, int iconHeight, boolean drawBackground, boolean drawTextShadow) {

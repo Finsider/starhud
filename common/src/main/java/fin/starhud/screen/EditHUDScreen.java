@@ -428,7 +428,7 @@ public class EditHUDScreen extends Screen {
     //public final void extractRenderStateWithTooltipAndSubtitles(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a)
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
 
         if (SETTINGS.drawDarkBackground) {
             final float alpha = (float) SETTINGS.getDarkOpacity() / 100;
@@ -446,7 +446,7 @@ public class EditHUDScreen extends Screen {
             snapResult.render(context);
         }
 
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
 
         // draw help
         if (helpWidget.isActive()) {
@@ -477,6 +477,9 @@ public class EditHUDScreen extends Screen {
         // draw all visible hud with bounding boxes.
         HUDComponent.getInstance().collectAll();
         HUDComponent.getInstance().renderAll(context);
+
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
 
         renderBoundingBoxes(context, mouseX, mouseY);
 
@@ -1437,7 +1440,7 @@ public class EditHUDScreen extends Screen {
             canSelectedHUDUngroup = false;
             canSelectedHUDsGroup = false;
             groupUngroupButton.active = false;
-            groupUngroupButton.visible = false;
+            groupUngroupButton.setVisible(false);
         } else {
             AbstractHUD firstHUD = selectedHUDs.getFirst();
 
@@ -1446,16 +1449,16 @@ public class EditHUDScreen extends Screen {
 
             if (canSelectedHUDsGroup) {
                 groupUngroupButton.setMessage(Component.translatable("starhud.screen.button.group"));
-                groupUngroupButton.visible = true;
+                groupUngroupButton.setVisible(true);
                 groupUngroupButton.active = true;
             } else if (canSelectedHUDUngroup) {
                 groupUngroupButton.setMessage(Component.translatable("starhud.screen.button.ungroup"));
-                groupUngroupButton.visible = true;
+                groupUngroupButton.setVisible(true);
                 groupUngroupButton.active = true;
                 hudDisplayButton.active = false;
                 hudDisplayButton.setMessage(Component.translatable("starhud.screen.button.display_na"));
             } else {
-                groupUngroupButton.visible = false;
+                groupUngroupButton.setVisible(false);
                 groupUngroupButton.active = false;
             }
         }
@@ -1481,12 +1484,12 @@ public class EditHUDScreen extends Screen {
             childOrderingButton.setMessage(Component.translatable("starhud.screen.status.na"));
 
             gapField.setEditable(false);
-            gapField.visible = false;
-            groupAlignmentButton.visible = false;
+            gapField.setVisible(false);
+            groupAlignmentButton.setVisible(false);
             groupAlignmentButton.active = false;
-            childAlignmentButton.visible = false;
+            childAlignmentButton.setVisible(false);
             childAlignmentButton.active = false;
-            childOrderingButton.visible = false;
+            childOrderingButton.setVisible(false);
             childOrderingButton.active = false;
 
             for (Button bw : moreOptionButtons) {
@@ -1524,10 +1527,10 @@ public class EditHUDScreen extends Screen {
                 tfw.setEditable(true);
             }
 
-            gapField.visible = false;
-            groupAlignmentButton.visible = false;
-            childAlignmentButton.visible = false;
-            childOrderingButton.visible = false;
+            gapField.setVisible(false);
+            groupAlignmentButton.setVisible(false);
+            childAlignmentButton.setVisible(false);
+            childOrderingButton.setVisible(false);
 
             if (isMoreOptionActivated)
                 showMoreOptionsButtons();
@@ -1545,33 +1548,33 @@ public class EditHUDScreen extends Screen {
 
     private void hideMoreOptionsButtons() {
         for (Button bw : moreOptionButtons) {
-            bw.visible = false;
+            bw.setVisible(false);
         }
 
         for (EditBox tfw : moreOptionTexts) {
-            tfw.visible = false;
+            tfw.setVisible(false);
         }
 
-        gapField.visible = false;
-        groupAlignmentButton.visible = false;
-        childAlignmentButton.visible = false;
-        childOrderingButton.visible = false;
+        gapField.setVisible(false);
+        groupAlignmentButton.setVisible(false);
+        childAlignmentButton.setVisible(false);
+        childOrderingButton.setVisible(false);
     }
 
     private void showMoreOptionsButtons() {
         for (Button bw : moreOptionButtons) {
-            bw.visible = true;
+            bw.setVisible(true);
         }
 
         for (EditBox tfw : moreOptionTexts) {
-            tfw.visible = true;
+            tfw.setVisible(true);
         }
 
         if (!selectedHUDs.isEmpty() && selectedHUDs.getFirst() instanceof GroupedHUD hud) {
-            gapField.visible = true;
-            groupAlignmentButton.visible = true;
-            childAlignmentButton.visible = true;
-            childOrderingButton.visible = true;
+            gapField.setVisible(true);
+            groupAlignmentButton.setVisible(true);
+            childAlignmentButton.setVisible(true);
+            childOrderingButton.setVisible(true);
 
             gapField.setEditable(true);
             groupAlignmentButton.active = true;

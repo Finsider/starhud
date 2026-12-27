@@ -446,8 +446,8 @@ public abstract class AbstractEffectHUD extends AbstractHUD {
 
         if (duration <= 200 && !instance.isInfiniteDuration()) { // minecraft's status effect blinking.
             int n = 10 - duration / 20;
-            alpha = Mth.clamp((float)duration / 10.0F / 5.0F * 0.5F, 0.0F, 0.5F) + Mth.cos((float)duration * (float)Math.PI / 5.0F) * Mth.clamp((float)n / 10.0F * 0.25F, 0.0F, 0.25F);
-            alpha = Mth.clamp(alpha, 0.0F, 1.0F);
+            alpha = Math.clamp((float)duration / 10.0F / 5.0F * 0.5F, 0.0F, 0.5F) + Mth.cos((float)duration * (float)Math.PI / 5.0F) * Math.clamp((float)n / 10.0F * 0.25F, 0.0F, 0.25F);
+            alpha = Math.clamp(alpha, 0.0F, 1.0F);
         }
 
         return alpha;

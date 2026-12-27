@@ -4,8 +4,6 @@ import fin.starhud.condition.PlayerListHUD;
 import fin.starhud.helper.Box;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
-import net.minecraft.world.scores.Objective;
-import net.minecraft.world.scores.Scoreboard;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -23,12 +21,12 @@ public class MixinPlayerListHud {
             method = "extractRenderState",
             at = @At("HEAD")
     )
-    private void resetBoundingBox(GuiGraphicsExtractor graphics, int screenWidth, Scoreboard scoreboard, Objective displayObjective, CallbackInfo ci) {
+    private void resetBoundingBox(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         PlayerListHUD.boundingBox.setEmpty(true);
     }
 
     @Redirect(
-            method = "extractRenderState",
+            method = "extractContents",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"

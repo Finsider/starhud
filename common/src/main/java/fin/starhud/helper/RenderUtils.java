@@ -4,7 +4,7 @@ import fin.starhud.Main;
 import fin.starhud.config.GeneralSettings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -151,11 +151,11 @@ public class RenderUtils {
     // for easier version porting.
 
     public static void drawTextureHUD(GuiGraphicsExtractor context, Identifier identifier, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, int color) {
-        context.blit(RenderPipelines.GUI_TEXTURED, identifier, x, y, u, v, width, height, textureWidth, textureHeight, color);
+        context.blit(GuiPipeline.TEXTURED, identifier, x, y, u, v, width, height, textureWidth, textureHeight, color);
     }
 
     public static void drawTextureHUD(GuiGraphicsExtractor context, Identifier identifier, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
-        context.blit(RenderPipelines.GUI_TEXTURED, identifier, x, y, u, v, width, height, textureWidth, textureHeight);
+        context.blit(GuiPipeline.TEXTURED, identifier, x, y, u, v, width, height, textureWidth, textureHeight);
     }
 
     public static void drawTextHUD(GuiGraphicsExtractor context, String str, int x, int y, int color, boolean shadow) {

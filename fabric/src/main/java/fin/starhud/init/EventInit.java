@@ -56,7 +56,7 @@ public class EventInit {
         }
     }
 
-    public static void onHUDRender(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+    public static void onHUDRender(GuiGraphicsExtractor context) {
         if (SETTINGS.disableHUDRendering) return;
         if (Minecraft.getInstance().gui.hud.isHidden()) return;
         if (Minecraft.getInstance().gui.screen() instanceof EditHUDScreen) return;

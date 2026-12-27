@@ -9,15 +9,10 @@ import fin.starhud.screen.EditHUDScreen;
 import me.shedaniel.autoconfig.AutoConfig;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
@@ -65,7 +60,7 @@ public class EventInit {
         }
     }
 
-    public static void onHUDRender(RenderGuiEvent.Post event) {
+    public static void onHUDRender(RenderHudEvent.Post event) {
 
         if (SETTINGS.disableHUDRendering) return;
         if (Minecraft.getInstance().gui.hud.isHidden()) return;
